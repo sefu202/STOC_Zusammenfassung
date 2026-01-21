@@ -1,0 +1,647 @@
+\documentclass[10pt,a4paper, landscape]{article}
+
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage{titlesec}
+\usepackage{graphicx}
+
+
+\titlespacing*{\section}{0pt}{0.5em}{0pt} 
+\titlespacing*{\subsection}{0pt}{0.5em}{0pt} 
+\titlespacing*{\subsubsection}{0pt}{0.5em}{0pt} 
+% Parameter: \titlespacing*{<Befehl>}{linker Einzug}{Abstand davor}{Abstand danach}
+
+
+\setlength{\footskip}{0pt}
+\geometry{margin=0.5cm, includefoot}
+\setlength{\columnsep}{0.8cm}
+\setlength{\parskip}{0.5em}   % Abstand zwischen Absätzen
+\setlength{\parindent}{0pt} % keine Einrückung am Absatzanfang
+
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+	\begin{center}
+		{\Large\textbf{Formelsammlung – STOC}}
+	\end{center}
+	
+	\begin{multicols}{2}
+		
+		\section*{Wahrscheinlichkeitsrechnung}
+		\subsection*{Grundbegriffe}
+		$\Omega$ Grundraum, besteht aus Elementarereignissen $\omega$\\
+		Ereignisse $A,B,C...$\\
+		Wahrscheinlichkeiten $P$ (Probability)
+		
+		Beispiel zweimaliges Werfen einer Münze:
+		$\Omega = \{KK,KZ,ZK,ZZ\}$\\		
+		Elementarereignis: $\omega = ZK$;
+		Ereignis (Teilmenge von $\Omega$) $A \subseteq \Omega$\\		
+		Genau einmal Kopf: $A = \{KZ,ZK\}$
+		
+		\subsection*{Kolmogorov Axiome}
+		\textbf{A1:} $P(A) \geq 0$\\
+		\textbf{A2:} $P(\Omega) = 1$\\
+		\textbf{A3:} $P(A\cup B) = P(A) + P(B)$ falls $A \cap B = \emptyset $
+		
+		\subsubsection*{Rechenregeln aus Axiomen}
+		$P(\bar{A}) = 1 - P(A)$\\
+		$P(A \cup B) = P(A) + P(B) - P(A\cap B)$\\
+		$P(A_1 \cup ... \cup A_n) \leq P(A_1) + ... + P(A_n)$\\
+		$P(B) \leq P(A)$ wenn $B \subseteq A$\\
+		$P(A\backslash B) = P(A) - P(B)$ wenn $B \subseteq A$
+		
+		\subsubsection*{Summenformel}
+		Die Wahrscheinlichkeit des Ereignisses $A = \{\omega_1,\omega_2,...,\omega_n\}$ ist\\
+		$P(A) = P(\omega_1) + P(\omega_2) + ... + P(\omega_n) = \sum_{i=1}^{n}P(\omega_i) = \sum_{\omega \in A} P(\omega)$
+		
+		\subsection*{Interpretation von Wahrscheinlichkeiten}
+		\textbf{Frequentistisch:} "Grenzwert" der relativen Häufigkeit des Eintretens des Ereignisses bei vielen unabhängigen Wiederholungen.
+		
+		\textbf{Bays'sches:} Mass für den Glauben, dass ein Ereignis eintritt.
+		
+		\subsection*{Laplace-Modell}
+		Jedes Elementarereignis hat die gleiche Wahrscheinlichkeit (z.B. fairer Würfel).\\
+		Für $m$ versch. Elementarereignisse: $P(\omega) = \frac{1}{m}$\\
+		Für ein Ereignis $E$: $P(E) = \frac{|E|}{|\Omega|}$ wobei $|E|$ die Anzahl der Elemente in $E$ ist.
+		
+		\subsection*{Kombinatorik}
+		\subsubsection*{Urnenmodell}
+		In der Urne sind $n$ verschiedene Kugeln. Es wird $k$ mal eine Kugel gezogen. Es gibt folgende Unterscheidungen:
+		
+		\textbf{a) Ziehen mit Zurücklegen:}
+		Jede Kugel wird vor der nächsten Ziehung in die Urne zurückgelegt und kann somit mehrfach gezogen werden.
+		
+		\textbf{b) Ziehung ohne Zurücklegen:} Die gezogene Kugel wird nicht zurückgelegt. Jede Kugel kann nur einmal gezogen werden.
+		
+		sowie
+		
+		\textbf{1. Mit Berücksichtigung der Reihenfolge:} Die Reihenfolge der Ziehung wird berücksichtigt. Variation $k$-ter Ordnung.
+		
+		\textbf{2. Ohne Berücksichtigung der Reihenfolge:} Die Reihenfolge wird nicht berücksichtigt. Kombination $k$-ter Ordnung.
+		
+		\subsubsection*{Variationen}
+		Aus einer Urne mit $n$ verschiedenen Kugeln werden nacheinander $k$ Kugeln entnommen und in der Reihenfolge ihrer Ziehung angeordnet.
+		
+		\textbf{1. Variationen $k$-ter Ordnung mit Wiederholung}\\
+		Es gibt $V_\omega(n;k) = n^k$ Variationen, wobei auch $k > n$ sein darf.
+		
+		
+		\textbf{2. Variationen $k$-ter Ordnung ohne Wiederholung}\\
+		Es gibt $V(n;k) = n\cdot (n-1)\cdot (n-2) \cdot ... \cdot (n-k+1) = \frac{n!}{(n-k)!}$ Variationen, wobei $k \leq n$ sein muss.
+		
+		\subsubsection*{Permutation (Anordnung)}
+		Spezialfall wenn $k = n$, es werden alle Kugeln gezogen. Die Reihenfolge wird berücksichtigt. 
+		
+		\textbf{1.} Sind $n$ Elemente voneinander verschieden, ist die Anzahl der Permutationen $P(n) = n!$
+		\textbf{2.} Sind unter $n$ Elementen $n_1,n_2,...,n_k$ gleiche,\\
+		gibt es $P(n;n_1,n_2,...,n_k) = \frac{n!}{n_1!\cdot n_2!\cdot ... \cdot n_k!}$ Permutationen.		
+		
+		\subsubsection*{Kombinationen}
+		Aus einer Urne mit $n$ verschiedenen Kugeln
+		werden nacheinander $k$  Kugeln entnommen, die Reihenfolge wird nicht beachtet.
+		
+		\textbf{1. Kombinationen ohne Wiederholung}\\
+		Es gibt $C(n;k) = \binom{n}{k}=\frac{n!}{k!\cdot (n-k)!}$ Kombinationen $k$-ter Ordnung, wobei $k \leq n$ sein muss.
+		
+		\textbf{2. Kombinationen mit Wiederholung}\\
+		Es gibt $C_\omega(n;k) = \binom{n+k-1}{k} = \frac{(n+k-1)!}{k!\cdot(n-1)!}$ Kombinationen $k$-ter Ordnung, wobei $k > n$ sein kann.
+		
+		
+		\columnbreak
+		
+		\subsection*{Bedingte Wahrscheinlichkeit}
+		
+		Es seien $A$ und $B$ zwei Ereignisse eines Ereignisraums, und es gelte $P(B) > 0$.
+		Dann ist die bedingte Wahrscheinlichkeit von A unter der Bedingung B definiert als\\
+		$P(A|B) = \frac{P(A\cap B)}{P(B)}$
+		
+		In anderen Worten: "Die Wahrscheinlichkeit von $A$ gegeben $B$", oder "die Wahrscheinlichkeit von $A$, wenn $B$ gilt".
+		
+		Andere Notation: $P_B(A) = P(A|B)$
+		
+		\subsubsection*{Rechenregeln}
+		Es seien $A, A_1, A_2$ und $B$ Ereignisse mit $P(B) > 0$. Dann gilt\\
+		$0 \leq P(A|B) \leq 1$\\
+		$P(B|B) = 1$\\
+		$P(A_1\cup A_2|B) = P(A_1|B) + P(A_2|B)$ falls $A_1 \cap A_2 \cap B = \emptyset$\\
+		$P(\bar{A}|B) = 1 - P(A|B)$
+		
+		\subsubsection*{Bayes' Theorem}
+		Es seien $A$ und $B$ Ereignisse mit $P(A) > 0$ und $P(B) > 0$. Dann gibt es folgenden Zusammenhang:\\
+		$P(A|B) = \frac{P(B|A)P(A)}{P(B)}$
+		
+		\subsection*{Wahrscheinlichkeitsbäume}
+		\includegraphics[width=0.4\linewidth]{WBaum.png}
+		
+		\subsubsection*{Pfadregeln}
+		1. Die Wahrscheinlichkeiten längs eines Pfades werden multipliziert, um die
+		Wahrscheinlichkeit des Blatts zu erhalten.
+		
+		2. Die Wahrscheinlichkeiten der Blätter werden addiert, um die Wahrscheinlichkeit 
+		der Vereinigung der Blätter zu erhalten.
+		
+		
+		\subsubsection*{Partition (Zerlegung oder auch Partitionierung)}
+		Die Teilmengen $A_1,...,A_k$ von $\Omega$ nennt man eine Zerlegung, Partition oder Partitionierung von $\Omega$, falls gilt
+		$A_1\cup ... \cup A_k = \Omega$ und für alle $i \neq j$ gilt $A_i \cap A_j = \emptyset$
+		
+		\subsubsection*{Gesetz der totalen Wahrscheinlichkeit}
+		Für jede Partition $A_1,...,A_k$ von $\Omega$ und jedes Ereignis $B\subseteq \Omega$ gilt\\
+		$P(B) = \sum_{i=1}^{k}P(B|A_i)P(A_i)$ 
+		
+		\subsection*{Der Begriff der Unabhängigkeit}
+		Stochastische Unabhängigkeit:\\
+		$P(A\cap B) = P(A)P(B)$
+		
+		
+		
+		\subsection*{Zufallsvariablen}
+		Zufallsvariablen ordnen jedem Elementarereignis $\omega \subseteq \Omega $ einen Zahlenwert $X(\omega) = x$ zu.
+		Sie ist eine Funktion:\\
+		$X: \Omega \rightarrow W_x \subseteq \mathbb{R}$, hier ist $W_x$ der Wertebereich der Zufallsvariablen $X$\\
+		$\omega \rightarrow X(\omega)$
+		
+		\subsubsection*{Konventionen}
+		\textbf{Grossbuchstaben:} $X,Y,Z,...$ bezeichnen Zufallsvariablen (zufällige Werte)\\
+		\textbf{Kleinbuchstaben:} $x,y,z,...$ bezeichnen Realisierungen (feste Werte)\\
+		Das Ereignis, dass X den Wert x annimmt, wird mit $\{X=x\} = \{\omega \in \Omega | X(\omega) = x\}$ bezeichnet\\
+		Die Wahrscheinlickeit des Ereignisses $\{X = x\}$ schreiben wir $P(X=x) = P(\{X=x\})$
+		
+		
+		\subsection*{Wahrscheinlichkeitsverteilung von Zufallsvariablen}
+		Die Wahrscheinlichkeit, dass eine Realisierung einer Zufallsvariable auftritt.\\
+		$P(X=x)=P(\omega | X(\omega)=x)=\sum_{\omega;X(\omega)=x}P(\omega)$
+		
+		Die Summe aller Wahrscheinlichkeiten ist 1:
+		$\sum_{x\in W_x}P(X=x) = 1$
+		
+		\subsubsection*{Diskrete Gleichverteilung (Uniforme Verteilung)}
+		$P(X=x)=\frac{1}{|W|}$ für alle $x \in W$\\
+		$E(X)=\frac{a+b}{2}$ wobei $X$ eine diskrete Gleichverteilung auf $[a,b]$ ist.\\
+		$Var(X)=\frac{(b-a+1)^2-1}{12}$
+		
+		\subsubsection*{Bernoulli-Verteilung}
+		Warscheinlichkeitsverteilung mit zwei Möglichkeiten:\\
+		$P(X=1)=p$ und $P(X=0)=1-p$ wobei $p \in [0,1]$\\
+		$E(X)=0\cdot P(X=0) + 1\cdot P(X=1) = p$\\
+		$Var(X)=p(1-p)$
+		%$\sigma(X)=\sqrt{p(1-p)}$
+		
+		\subsubsection*{Binominalverteilung}
+		Wird $n$ mal ein Bernoulli-Experiment (dessen Ergebnis ein Bernoulli-Verteilung ist z.B. Münzwurf) durchgeführt, dessen Ergebnisse summiert werden, entsteht eine Binominalverteilung. Der Grundraum $\Omega$ besteht aus $V_\omega(2;n)=2^n$ Elementarereignissen, welche Aneinanderreihungen von 0 und 1 sind.\\
+		Mögliche Realisierungen: $W_X=\{0,1,2,...,n\}$
+		
+		$P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}$ für $x \in \{0,1,...,n\}$\\
+		Dabei ist $0 \leq p \leq 1$ der Erfolgsparameter (siehe Bernoulli) der Verteilung.
+		
+		Schreibweisen: $X \sim Binomial(n,p)$ oder $X \sim Bin(n,p)$
+		
+		$E(X)= np$\\
+		$Var(X)=np(1-p)$
+		
+		\subsection*{Kennzahlen einer Verteilung}
+		\subsubsection*{Erwartungswert}
+		$E(X)=\sum_{x \in W_x}xP(X=x)$ wobei $W_x$ : Wertebereich von $X$
+		\subsubsection*{Varianz}
+		$Var(X)=\sum_{x \in W_x}(x-E(X))^2P(X=x)$
+		
+		Es gilt: $Var(X)=E((X-E(X))^2)$
+		\subsubsection*{Standardabweichung}
+		$\sigma(X) = \sqrt{Var(X)}$
+		
+		\subsection*{Kumulative Verteilungsfunktion}
+		Die Wahrscheinlichkeit, dass ein Wert kleiner oder gleich $x$ realisiert wird.\\
+		$F(x)=P(X\leq x)=\sum_{y\leq x}P(X=y)$
+		
+		\subsubsection*{Quantile}
+		Es sei $q$ eine vorgegebene Zahl mit $0 \leq q \leq 1$. Das q-Quantil der Zufallsvariablen $X$ ist der kleinste Wert $x \in \R $ mit \\
+		$F(x) \geq q$ \\
+		Wir schreiben $x_q$ für das $q$-Quantil.
+		
+		Unteres Quartil: $x_{0.25}$;
+		Median: $x_{0.5}$;
+		Oberes Quartil: $x_{0.75}$
+		
+		\section*{Kontinuierliche Wahrscheinlichkeitsverteilungen}
+		Für kontinuierliche Zufallsvariablen gilt:
+		$P(X=x)=0$
+		
+		Wahrscheinlichkeit dass eine Realisierung in einem Intervall $(a,b]$ auftritt: 
+		$P(a<X\leq b) = F(b) - F(a)$
+		
+		\subsection*{Wahrscheinlichkeitsdichte}
+		Die Wahrscheinlichkeitsdichte $f$ ist die Ableitung der kumulativen Verteilungsfunktion.\\
+		$f(x)=F'(x)$
+		
+		Eigenschaften:\\
+		1. $f(x) \geq 0$\\
+		2. $P(a < X \leq b) = F(b) - F(a) = \int_{a}^{b}f(x)dx$\\
+		3. $\int_{-\infty}^{\infty}f(x)dx = 1$
+		
+		\subsection*{Kennzahlen von kontinuierlichen Verteilungen}
+		$E(X)=\mu_x=\int_{-\infty}^{\infty}xf(x)dx$\\
+		$Var(X)=E((X-E(X))^2)=\int_{-\infty}^{\infty}(x-E(X))^2f(x)dx$\\
+		$\sigma(X)=\sqrt{Var(X)}$
+		
+		Weitere Beziehung für Varianz:\\
+		$Var(X)=E(X^2)-E(X)^2$
+		
+		\subsection*{Symmetrische Wahrscheinlichkeitsverteilung}
+		Eine kontinuierliche Wahrscheinlichkeitsverteilung heisst symmetrisch, wenn ihre Dichtefunktion gerade ist.
+		
+		$E(X)=x_{0.5}=0$ und $x_q=-x_{1-q}$
+		
+		\subsection*{Wichtige kontinuierliche Verteilungen}
+		\subsubsection*{Uniforme Verteilung}
+		Eine Zufallsvariable $X$ mit Wertebereich $W_X = [a,b]$  heisst uniform verteilt, falls\\
+		$f(x)= \begin{cases}
+			\frac{1}{b-a} & \text{falls } a \leq x \leq b\\
+			0 & \text{sonst } 
+		\end{cases} $\\
+		die Dichtefunktion ist. Wir schreiben $X \sim Uniform([a,b])$
+		
+		Somit ist die kumulative Verteilungsfunktion\\
+		$F(x)= \begin{cases}
+			0 & \text{falls } x < a \\
+			\frac{x-a}{b-a} & \text{falls } a \leq x \leq b\\
+			1 & \text{falls } x>b 
+		\end{cases} $\\
+		
+		$E(X)=\frac{a+b}{2}; Var(X)=\frac{(b-a)^2}{12};\sigma(X)=\frac{b-a}{\sqrt{12}}$
+		
+		\subsubsection*{Exponentialverteilung}
+		Einfachstes Modell für Wartezeiten auf Ausfälle und somit der Lebensdauer (z.B. Lebenszeit von elektronischen Geräten oder Radioaktiver Zerfall).
+		
+		Eine Zufallsvariable $X$ mit Wertebereich $W_X = \R^+=[0,\infty)$ heisst exponentialverteilt mit Parameter $\lambda \in \R^+$ falls\\
+		$f(x)= \begin{cases}
+			\lambda \cdot e^{-\lambda x} & \text{falls } x \geq 0\\
+			0 & \text{sonst}
+		\end{cases}$ \\
+		die Dichtefunktion von $X$ ist. Wir schreiben $X \sim Exp(\lambda)$
+		
+		$F(x)= \begin{cases}
+			1- e^{-\lambda x} & \text{falls } x \geq 0\\
+			0 & \text{sonst}
+		\end{cases}$ 
+		
+		$E(X)=\frac{1}{\lambda}; Var(X)=\frac{1}{\lambda^2} ; \sigma(X)=\frac{1}{\lambda}$
+		
+		\subsubsection*{Normalverteilung (Gauss Verteilung)}
+		Eine Zufallsvariable $X$ mit Wertebereich $W_X=\R$ heisst normalverteilt mit Parametern $\mu \in \R$ und $\sigma^2 \in \R^+$ falls sie die Dichtefunktion\\
+		$f(x)=\frac{1}{\sigma \sqrt{2\pi}}exp(-\frac{(x-\mu)^2}{2\sigma^2})$\\
+		hat. Wir schreiben dann $X \sim \mathcal N(\mu, \sigma^2)$
+		
+		Die kumulative Verteilungsfunktion lässt sich nicht durch elementare Funktionen ausdrücken.
+		
+		$E(X) = \mu ; Var(X) = \sigma^2 ; \sigma(X)=\sigma$
+		
+		\subsubsection*{Standardnormalverteilung}
+		$\mathcal{N}(0,1)$
+				
+		\columnbreak
+		
+		\section*{Multivariate Verteilungen}
+		$X = \begin{bmatrix}
+			{X_1}\\
+			{X_2}
+		\end{bmatrix} =
+		\begin{bmatrix}
+			X_1 & X_2
+		\end{bmatrix}^T$
+		
+		\subsection*{Unabhängigkeit}
+		Wir nennen zwei Zufallsvariablen $X_1$ und $X_2$ stochastisch unabhängig, falls für alle
+		$x_1,x_2 \in \R$ gilt\\
+		$P(X_1\leq x_1 \text{ und } X_2 \leq x_2) = P(X_1\leq x_1)\cdot P(X_2 \leq x_2)$
+		
+		\subsection*{Gemeinsame Verteilung}
+		Die gemeinsame Wahrscheinlichkeitsverteilung zweier diskreter Zufallsvariablen $X$
+		mit Werten in $W_X$ und $Y$ mit Werten in $W_Y$ ist gegeben durch die gemeinsame
+		Wahrscheinlichkeitsfunktion von $X$ und $Y$, d.h. die Funktion\\
+		$(x,y)\rightarrow P(X=x, Y=y)$ für alle $x \in W_x$ und $y \in W_y$
+		
+		Für zwei unabhängigke Zufallsvariablen gilt:\\
+		$P(X=x, Y=y) = P(X=x)\cdot P(Y=y)$ für $x\in W_x$ und $y \in W_y$
+		
+		\subsection*{Randverteilung}
+		Die beiden Randverteilungen einer bivariaten Zufallsvariablen $\begin{bmatrix}
+			X & Y
+		\end{bmatrix}^T$ sind die Wahrscheinlichkeitsverteilungen von $X$ bzw. $Y$, d.h. die Funktionen
+		$x\rightarrow P(X=x)$ und $y \rightarrow P(Y=y)$
+		
+		In anderen Worten: Die Summe der Wahrscheinlichkeiten, wenn $X = x$ oder $Y = y$. Es gilt:\\
+		$P(X=x)=\sum_{y \in W_Y}P(X=x, Y=y)$ für alle $x \in W_X$\\
+		$P(Y=y)=\sum_{y \in W_X}P(X=x, Y=y)$ für alle $Y \in W_Y$
+		
+		Definition:\\
+		$P(X=x|Y=y)=\frac{P(X=x,Y=y)}{P(Y=y)}$ für alle $ x \in W_x$
+		
+		\subsection*{Verteilung kontinuierlicher Zufallsvariablen}
+		Gegeben sei eine Menge $A \subseteq \R^2$. Die Wahrscheinlichkeit, dass $ \begin{bmatrix}
+			X & Y
+		\end{bmatrix}^T \in A $ ist, ist:\\		
+		$P(\begin{bmatrix}
+			X & Y
+		\end{bmatrix}^T\in A) = \iint_A f_{X,Y}(x,y)dxdy$
+		
+		Wahrscheinlichkeit von Rechteckgebieten:\\
+		$P(a\leq X \leq b, c\leq Y \leq d)= \int_{x=a}^{b}\int_{y=c}^{d} f_{X,Y}(x,y)dy dx$
+		
+		\subsubsection*{Randdichte}
+		Dichtefunktion der Randverteilung:\\
+		$f_X(x)=\int_{-\infty}^{\infty}f_{X,Y}(x,y)dy$
+		
+		\subsubsection*{Unabhängigkeit kontinuierlicher Zufallsvariablen}
+		Zwei kontinuierliche Zufallsvariablen $X_1$ und $X_2$ sind genau dann stochastisch unabhängig, falls die gemeinsame Dichte das Produkt der beiden Randdichten ist:\\
+		$f_{X_1,X_2}(x_1,x_2)=f_{X_1}(x_1)\cdot f_{X_2}(x_2)$
+		
+		\subsubsection*{Bedingte Dichte}
+		$f_{X|Y=y}(x)=\frac{f_{X,Y}(x,y)}{f_Y(y)}$
+		
+		Unabhängigkeit:\\
+		$f_{Y|X=x}(y)=f_Y(y)$ für alle $x,y\in \R$
+		
+		\subsection*{Erwartungswert von transformierten Zufallsvariablen}
+		$E(g(x,y))=\int_{-\infty}^{\infty} g(x,y) f_{X,Y}(x,y) dx dy$
+		
+		Der Erwartungswert ist eine lineare Abbildung.
+		
+		Sind $X$ und $Y$ stochastisch unabhängig, gilt:
+		$E(XY) = E(X)E(Y)$
+		
+		\subsection*{Kovarianz und Korrelation}
+		\subsubsection*{Definition Kovarianz}
+		$Cov(X,Y)=E((X-E(X))(Y-E(Y)))$\\		
+		Die Kovarianz ist das erwartete Produkt der Abweichungen der Variablen von ihrem Mittelwert.
+		
+		Sind $X$ und $Y$ stochastisch unabhängig, gilt:
+		$Cov(X,Y)=0$\\
+		Die Variablen werden dann unkorreliert genannt.
+		
+		\subsubsection*{Varianz als Spezialfall der Kovarianz}
+		$Var(X)=Cov(X,X)$
+		
+		Sind $X$ und $Y$ unkorreliert, dann gilt: $Var(X + Y) = Var(X) + Var(Y)$
+		
+		\subsubsection*{Definition Korrelation}
+		$Cor(X,Y)=\rho_{X,Y}=\frac{Cov(X,Y)}{\sigma_X \sigma_Y}$
+		
+		Eigenschaften:\\
+		$ -1 \leq Cor(X,Y) \leq 1$ \\
+		$Cor(X,Y) = +1$ wenn $ Y=a+bX$ für ein $a \in \R$ und ein $b>0$\\
+		$Cor(X,Y) = -1$ wenn $ Y=a+bX$ für ein $a \in \R$ und ein $b<0$
+		
+		\subsection*{Zweidimensionale Normalverteilung}
+		\subsubsection*{Erwartungsvektor}
+		$\mu = \begin{bmatrix}
+			E(X) \\ E(Y)
+		\end{bmatrix} = \begin{bmatrix}
+		\mu_x \\ \mu_y
+		\end{bmatrix}$
+		\subsubsection*{Kovarianzmatrix}
+		$\Sigma = \begin{bmatrix}
+			Cov(X,X) & Cov(X,Y) \\
+			Cov(Y,X) & Cov(Y,Y)
+		\end{bmatrix}$
+		
+		\subsubsection*{Bivariate Normalverteilung}
+		$f_{X,Y}=\frac{1}{2\pi \sqrt{det(\Sigma)}}exp(-\frac{1}{2}(r - \mu)^T\Sigma^{-1}(r - \mu)) $ wobei $ r= \begin{bmatrix}
+			x \\ y
+		\end{bmatrix}$
+		
+		\subsection*{Transformationen}
+		Transformation:\\
+		$ \omega \in \Omega \rightarrowtail g(X(\omega))$\\
+		Kurz: $Y=g(X)$
+		
+		(Affin-)Lineare Transformation:\\
+		$Y=g(X) = a+bX$ wobei $a,b \in \R$
+		
+		\subsubsection*{Dichtefunktion einer linearen Transformation einer Zufallsvariablen}
+		Sei $ Y=a+bX$ mit $b\neq 0$ ist\\
+		$f_Y(y)= \frac{1}{|b|}f_X(\frac{y-a}{b})$
+		
+		\subsubsection*{Reproduktivitätseigenschaft der Normalverteilung}
+		Ist $X$ Normalverteilt ist $Y = a+bX$ wieder Normalverteilt mit: \\
+		$Y \sim \mathcal{N}(a+b\mu, (b\sigma)^2)$
+		
+		\subsubsection*{Standardisieren einer Zufallsvariablen}
+		$Z = \frac{X - \mu}{\sigma}$
+		
+		\subsubsection*{Dichtefunktion einer Transformation einer Zufallsvariablen (Allgemein)}
+		Für $Y=g(X)$ ist die Dichtefunktion:\\
+		$f_Y(y) = \frac{1}{g' (g^{-1}(y))}f_X(g^{-1}(y))$
+		
+		Quantile:\\
+		$y_q = g(x_q)$
+		
+		\section*{Hypothesentests}
+		\subsubsection*{Punktschätzer}
+		Mittelwert: $ \bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i$\\
+		Empirische Varianz: $S^2 \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X})^2$
+		
+		\subsubsection*{Wahrscheinlichkeit extremer Abweichungen}
+		Sei $x$ eine Realisierung von $X \mathcal{N}(\mu, \sigma^2)$ ist\\
+		$P(X \leq x) = F(x)$ falls $x \leq \mu$\\
+		und\\
+		$P(X \geq x) = F(x)$ falls $x > \mu$\\
+		
+		Mit Wahrscheinlichkeit $\alpha$ liegt $X$ im Intervall\\
+		$ (-\infty, x_\alpha] $
+		
+		oder\\
+		$[x_{1-\alpha}, \infty)$
+		
+		oder\\
+		$(-\infty, x_{\alpha/2}]\cup[x_{1-\alpha/2}, \infty)$
+		
+		\subsection*{Der z-Test}
+		Modell: $X_1, ..., X_n \sim \mathcal{N}(\mu, \sigma^2)$\\
+		Annahme: $\sigma$ ist bekannt\\
+		Ziel: Zeigen, dass $\mu \neq \mu_0$ mit gegebenem Kandidaten $\mu_0$.
+		
+		Nullhypothese (Es wird das Gegenteil angenommen):\\
+		$H_0: \mu = \mu_0$
+		
+		Alternativhypothese (zweiseitig):\\
+		$H_A: \mu \neq \mu_0$
+		
+		Teststatistik:\\
+		$\bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i$
+		
+		Signifikantsniveau: $\alpha$ oft $0.05$
+		
+		Verwerfungsbereich $K$ aus $\alpha$ berechnen.\\
+		Beidseitig: $K = (-\infty, x_{\alpha/2}]\cup[x_{1-\alpha/2}, \infty)$
+		
+		Testentscheid:\\
+		Ist $\bar{X} \in K$ wird $H_0$ verworfen.\\
+		Ist $\bar{X} \notin K$ wird $H_0$ nicht verworfen. Dies ist jedoch kein Beweis für $H_0$.
+		
+		\subsubsection*{Standardisierter Z-Test}
+		Seite 239 im Skript
+		
+		\subsection*{Der P-Test}
+		Definition: Der P-Wert in einem Hypothesentest ist unter der Nullhypothese die Wahrscheinlichkeit, das erhaltene Ergebnis oder ein extremeres (in Richtung der Alternative) zu erhalten. 
+		
+		
+		\subsubsection*{Berechnung des P-Werts}
+		Bei einer Teststatistik $X$ und einer Realisierung $x$ (gemessen) ist der P-Wert:\\
+		$H_A: \mu < \mu_0 \rightarrowtail P = P(X \leq x) = F(x)$ (linksseitig)\\
+		$H_A: \mu > \mu_0 \rightarrowtail P = P(X \geq x) = 1 - F(x)$ (rechtsseitig)\\
+		$H_A: \mu \neq \mu_0 \rightarrowtail P = P(|X - \mu_0| \geq |x - \mu_0|) = 2*min(F(x), 1-F(x))$ (zweiseitig)
+		
+		P=2F()
+		
+		\subsubsection*{P-Tabelle}
+		$P \leq 0.1$ : schwach signifikant\\
+		$P \leq 0.05$ : signifikant\\
+		$P \leq 0.01$ : stark signifikant\\
+		$P \leq 0.001$ : äusserst signifikant
+		
+		\subsection*{Fehler bei Hypothesentests}
+		Fehler 1. Art: Obwohl $H_0$ wahr ist, wird $H_0$ verworfen. (falscher Alarm)\\		
+		Fehler 2. Art: Obwohl $H_A$ wahr ist, wird $H_0$ nicht verworfen. (verpasster Alarm)
+		
+		$P(\text{Fehler erster Art}) = P_{H_0}(X\in K) = \alpha$\\
+		$P(\text{Fehler zweiter Art}) = P_{H_A}(X\notin K) = \beta$
+		
+		\subsubsection*{Macht}
+		$\text{Macht} = 1-P(\text{Fehler 2. Art}) = P_{H_A}(X\in K)$\\
+		Wahrscheinlichkeit, dass $H_0$ verworfen wird, falls $H_A$ stimmt.
+		
+		\subsection*{Der t-Test}
+		Bei unbekanntem $\sigma$
+		
+		\subsubsection*{t-Verteilung}
+		Es seien $X_1, ..., X_n$ i.i.d $\sim \mathcal{N}(\mu, \sigma^2)$\\
+		$T= \frac{\bar{X}-\mu}{S/\sqrt{n}}$ mit$ \bar{X}=\frac{1}{n}\sum_{i=1}^{n}X_i$ und $S = \sqrt{\frac{1}{n - 1} \sum_{i=1}^{n}(X_i - \bar{X})^2}$
+		
+		Die Verteilung von T heisst Student t-Verteilung mit n-1=m Freihetsgraden $T \sim t_{n-1}$
+		
+		$E(T) = 0$ und $Var(T)= \frac{m}{m-2}$
+		
+		\columnbreak
+		
+		\subsubsection*{Vorgehen t-Test}
+		Nullhypothese $H_0$ definieren: $\mu = \mu_0$ 
+		
+		Alternativhypothese $H_A$ zweiseitig, links oder rechtsseitig definieren.
+		
+		Teststatistik: $T= \frac{\bar{X} - \mu_0}{S/\sqrt{n}} = \frac{\text{beobachtet - erwartet}}{\text{geschätzter Standardfehler}} \sim t_{n-1}$
+		
+		Signifikantsniveau $\alpha$ definieren.
+		
+		Verwerfungsbereich ermitteln:\\
+		$K= (-\infty, t_{\alpha/2}] \cup [t_{1-\alpha/2}, \infty)$ (beidseitig) etc.
+		
+		Testentscheid:\\
+		$ t= \frac{\bar{x} - \mu_0}{\hat{\sigma}/\sqrt{n}}$\\
+		Falls $t \in K$, dann wird $H_0$ verworfen.
+		
+		\section*{Lineare Regressionsanalyse}
+		\subsection*{Einfache lineare Regression}
+		$ Y \approx \beta_0 + \beta_1 X$
+		
+		\subsubsection*{Residuen}
+		Für eine Messung mit $n$ Beobachtungspaaren $(x_1, y_1), ..., (x_n, y_n)$ mit den Koeffizientenschätzungen $\hat{\beta_0}, \hat{\beta_1}$ werden die Residuen folgendermassen berechnet:\\
+		$r_i = y_i - \hat{y_i}$ wobei $\hat{y_i} = \hat{\beta_0} + \hat{\beta_1} x_i$
+		
+		$RSS = \sum_{i=1}^{n}r_i^2$ -> Soll minimiert werden
+		
+		\subsubsection*{Bestimmung der Regresionsgeraden}
+		RSS wird minimal durch Wahl von: \\
+		$\hat{\beta_1} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}$\\
+		$\hat{\beta_0}=\bar{y}-\hat{\beta_1}\bar{x}$
+		
+		\subsubsection*{Beurteilung der Genauigkeit}
+		$RSE = \hat{\sigma} = \sqrt{\frac{RSS}{n-2}}$ (Schätzung der Standardabweichung von $\epsilon$)
+		
+		Modell für Fehler: $Y = f(X) + \epsilon = \beta_0 + \beta_1 X + \epsilon$ mit $\epsilon \sim \mathcal{N}(0, \sigma^2)$
+		
+		$se$ wird aus python ausgelesen\\
+		T-Test:\\ 
+		$T = \frac{\beta_1 - 0}{se(\beta_1)}$ 
+		wir prüfen also, ob $\beta_1$ von 0 abweicht.
+		
+		Konfidenzintervall:\\
+		95\% Konfidenzintervall: $\hat{\beta_1} \pm 2se(\beta_1)$.
+		\columnbreak
+		\section*{Überprüfung der Modellannahmen}
+		\subsection*{R² Statistik}
+		Die R2-Statistik ist Gütemass. Sie hat die Form eines
+		Anteils und nimmt daher immer einen Wert zwischen 0 und 1 an – sie ist also insbesondere unabhängig von der Skala von Y
+		$R^2 = 1 - \frac{RSS}{TSS}$ wobei $TSS = \sum_{i=i}^{n}(y_i - \bar{y})^2$
+		
+		Tests mit Python (Siehe Skript):\\
+		Test der Linearität: Tukey-Anscombe Plot\\
+		Test der Homoszedaszität (Var($\epsilon$) = const): Scale-Location Plot\\
+		Test der Normalverteilung der Fehler: Q-Q Plot\\
+		Test der Unabhängigkeit der Fehler: Korrelation der Fehler mit externen Faktoren (z.B. Zeit)
+		
+		\section*{Multiple lineare Regression}
+		\subsection*{Modell}
+		$Y = \beta_0 + \beta_1 X_1 + ... + \beta_m X_m + \epsilon$
+		
+		\subsection*{Varianten}
+		\subsubsection*{Qualitative Prädiktoren mit Dummy-Variablen}
+		Binäre Variablen. Beispiel Geschlecht:\\
+		$x_i = \begin{cases}
+			1 & \text{falls die i-te Person weiblich ist}\\
+			0 & \text{falls die i-te Person männlich ist}
+		\end{cases}$
+		
+		Dies führt zu folgendem Modell:\\
+		$y_i = \begin{cases}
+			\beta_0 + \beta_1 + \epsilon_i & \text{falls die i-te Person weiblich ist }\\
+			\beta_0 + \epsilon_i & \text{falls die i-te Person männlich ist} 
+		\end{cases}$
+		
+		Alternative codierung:\\
+		$x_i = \begin{cases}
+			1 & \text{falls die i-te Person weiblich ist}\\
+			-1 & \text{falls die i-te Person männlich ist}
+		\end{cases}$
+		
+		Mit 3 Ausprägungen, Beispiel Farbe (Rot, Grün, Blau): \\
+		$x_{i1} = \begin{cases}
+			1 & \text{falls die i-te Farbe Rot ist} \\
+			0 & \text{falls die i-te Farbe nicht Rot ist} \\
+		\end{cases}$
+		$x_{i2} = \begin{cases}
+			1 & \text{falls die i-te Farbe Grün ist} \\
+			0 & \text{falls die i-te Farbe nicht Grün ist} \\
+		\end{cases}$
+		
+		Modell:\\
+		$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i = \begin{cases}
+			\beta_0 + \beta_1 + \epsilon_i & \text{falls die Farbe Rot ist} \\
+			\beta_0 + \beta_2 + \epsilon_i & \text{falls die Farbe Grün ist} \\
+			\beta_0 + \epsilon_i & \text{falls die Farbe Blau ist} \\
+			
+		\end{cases}$
+		
+		\subsubsection*{Interaktion}
+		Ein Interaktionseffekt bedeutet, dass der Effekt einer Variable davon abhängt, wie stark oder welche Ausprägung eine andere Variable hat. Der Einfluss wirkt also nicht unabhängig, sondern gemeinsam. (Synergieffekt im Marketing)
+		
+		Modell: \\
+		$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 (x_{i1} x_{i2}) + \epsilon_i$\\
+		So können auch Polynomische Modelle erstellt werden.
+		
+		\vspace{5cm}
+		
+	\end{multicols}
+	
+\end{document}
